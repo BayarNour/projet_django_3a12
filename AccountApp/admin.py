@@ -1,3 +1,8 @@
 from django.contrib import admin
 
-# Register your models here.
+from AccountApp.models import Doctor, Patient, Speciality, User
+
+admin.site.register(Doctor)
+admin.site.register(Patient)
+admin.site.register(Speciality)
+admin.site.register(User)
