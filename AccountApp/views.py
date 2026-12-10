@@ -1,12 +1,14 @@
 from django.http import HttpResponse
 from django.shortcuts import render
-from django.views.generic import ListView, CreateView
+from django.views.generic import DeleteView, ListView, CreateView, UpdateView
 from AccountApp.models import Speciality
 from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin
 def Home(request, name):
     return HttpResponse(f'Hello, {name}!')
 
-def ListSpecialties(request):
+
+def ListSpecialties(LoginRequiredMixin,request):
     specialties = Speciality.objects.all()
     return render(
         request,
@@ -31,4 +33,17 @@ class AddSpecialtyView(CreateView):
     model = Speciality
     template_name = 'accounts/form.html'
     fields = ['name']
+    success_url = reverse_lazy('listSpecialties')
+
+
+
+class UpdateSpecialtyView(UpdateView):
+    model = Speciality
+    template_name = 'accounts/form.html'
+    fields = ['name']
+    success_url = reverse_lazy('listSpecialties')
+
+class DeleteSpecialityView(DeleteView):
+    model = Speciality
+    template_name = 'accounts/confirm_delete.html'
     success_url = reverse_lazy('listSpecialties')

@@ -10,6 +10,9 @@ class User(AbstractUser):
 
 class Speciality(models.Model):
     name = models.CharField(max_length=100)
+    created_at = models.DateTimeField(auto_now_add=True)  # rempli à la création
+    updated_at = models.DateTimeField(auto_now=True)      # mis à jour à chaque save()
+
     def __str__(self):
         return self.name
 
